@@ -27,6 +27,9 @@ collections:
   notes:
     output: true
     permalink: /:collection/:name
+  topics:
+    output: true
+    permalink: /:collection/:name
 
 # Default layout for notes
 defaults:
@@ -35,3 +38,12 @@ defaults:
       type: "notes"
     values:
       layout: "post"
+
+include:
+  - _notes
+  - _topics
+
+
+minima:
+  social_links: {}
+  show_excerpts: false

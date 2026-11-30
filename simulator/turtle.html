@@ -353,18 +353,9 @@ for i, shape in enumerate(shapes):
 
         async function initPyodide() {
             try {
-                // Пробуем загрузить локальную версию, если она есть
-                try {
-                    pyodide = await loadPyodide({
-                        indexURL: "{{ site.baseurl }}/simulator/pyodide/"
-                    });
-                } catch (localError) {
-                    console.log("local pyodide version not found, trying CDN");
-                    // Если локальная версия не работает, используем CDN
-                    pyodide = await loadPyodide({
-                        indexURL: "https://cdn.jsdelivr.net/pyodide/v0.24.1/full/"
-                    });
-                }
+                pyodide = await loadPyodide({
+                    indexURL: "https://cdn.jsdelivr.net/pyodide/v0.24.1/full/"
+                });
                 
                 // Используем альтернативный подход без модуля io
                 pyodide.runPython(`
@@ -1089,4 +1080,4 @@ for i, shape in enumerate(shapes):
         });
     </script>
 </body>
-</html> 
+</html>

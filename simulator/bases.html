@@ -1,0 +1,62 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Системы счисления · ЕГЭ по информатике</title>
+  <link rel="stylesheet" href="bases.css">
+  <script defer src="bases.js"></script>
+</head>
+<body>
+  <header><nav>
+    <a class="brand" href="{{ '/' | relative_url }}"><i class="logo" aria-hidden="true"></i>ЕГЭ <span>/</span> Информатика</a>
+    <a class="back" href="{{ '/' | relative_url }}">← К содержанию</a>
+  </nav></header>
+  <main>
+    <h1>Системы счисления</h1>
+    <p class="intro">Переведите десятичное число в другую систему и проследите за каждым разрядом.</p>
+    <div class="workspace">
+      <section class="panel controls">
+        <h2>Параметры перевода</h2>
+        <label for="decimal">Десятичное число</label>
+        <div class="input-wrap"><input id="decimal" value="2026" aria-describedby="error" spellcheck="false"><span aria-hidden="true">₁₀</span></div>
+        <label for="base">Основание системы</label>
+        <input id="base" inputmode="numeric" value="16" aria-describedby="error">
+        <div id="presets" role="group" aria-label="Быстрый выбор основания">
+          <button>2</button><button>8</button><button>10</button><button>16</button>
+        </div>
+        <p id="error" role="alert"></p>
+      </section>
+      <section class="result">
+        <h2>Результат перевода</h2>
+        <div id="tiles" aria-hidden="true"></div>
+        <output id="equation" aria-live="polite"></output>
+      </section>
+    </div>
+    <div id="details">
+      <section class="panel alphabet">
+        <div class="section-head"><h2>Алфавит системы</h2><span id="alphabet-base"></span></div>
+        <p>Под каждым символом указано его десятичное значение.</p>
+        <div id="symbols"></div>
+        <div id="paging" hidden>
+          <button id="prev" aria-label="Предыдущие символы">←</button>
+          <span id="range"></span>
+          <button id="next" aria-label="Следующие символы">→</button>
+        </div>
+      </section>
+      <section class="panel methods">
+        <h2>Как получить результат</h2>
+        <div class="switch" role="group" aria-label="Способ перевода">
+          <button id="powers" aria-pressed="true">По степеням</button>
+          <button id="division" aria-pressed="false">Делением с остатком</button>
+        </div>
+        <p id="instruction"></p>
+        <div id="steps"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
