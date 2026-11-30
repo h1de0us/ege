@@ -9,13 +9,14 @@ function symbol(value) {
   return alphabet[Number(value)] ?? `[${value}]`;
 }
 
-function color(value) {
-  const hue = Number((value * 29n + 325n) % 360n);
-  return `hsl(${hue} 66% 80%)`;
+function color(value, radix) {
+  const position = Number(value) / Number(radix - 1n);
+  const hue = 216 + (28 - 216) * position;
+  return `hsl(${hue} 80% 75%)`;
 }
 
-function chip(value, className = "digit", label = symbol(value)) {
-  return `<span class="${className}" style="--color:${color(value)}">${label}</span>`;
+function chip(value, radix, className = "digit", label = symbol(value)) {
+  return `<span class="${className}" style="--color:${color(value, radix)}">${label}</span>`;
 }
 
 function convert(magnitude, radix) {
@@ -38,7 +39,7 @@ function renderAlphabet(radix) {
   const end = alphabetStart + pageSize < radix ? alphabetStart + pageSize : radix;
   const symbols = [];
   for (let value = alphabetStart; value < end; value++) {
-    symbols.push(`<span class="symbol" style="--color:${color(value)}"><b>${symbol(value)}</b><small>${value}</small></span>`);
+    symbols.push(`<span class="symbol" style="--color:${color(value, radix)}"><b>${symbol(value)}</b><small>${value}</small></span>`);
   }
   byId("symbols").innerHTML = symbols.join("");
   byId("alphabet-base").textContent = `Основание ${radix}`;
@@ -61,14 +62,14 @@ function renderSteps(number, radix, rows, ordered, notation) {
       const power = `${radix}<sup>${ordered.length - index - 1}</sup>`;
       const before = rest;
       rest -= digit * weight;
-      terms.push(`<span>${chip(digit, "digit", digit)} · ${power}</span>`);
-      return `<li><span class="work">${before} − ${digit} × ${weight} = ${rest}</span> · цифра ${chip(digit)}</li>`;
+      terms.push(`<span>${chip(digit, radix, "digit", digit)} · ${power}</span>`);
+      return `<li><span class="work">${before} − ${digit} × ${weight} = ${rest}</span> · цифра ${chip(digit, radix)}</li>`;
     });
     formula = `<span>${number} =</span>${negative ? "−(" : ""}${terms.join(" + ")}${negative ? ")" : ""}`;
   } else {
     byId("instruction").textContent = "Делите число на основание, пока частное не станет нулём. Прочитайте остатки снизу вверх." + signHint;
     lines = rows.map(({ dividend, quotient, digit }) =>
-      `<li><span class="work">${dividend} ÷ ${radix} = ${quotient}</span> · остаток ${digit} → ${chip(digit)}</li>`);
+      `<li><span class="work">${dividend} ÷ ${radix} = ${quotient}</span> · остаток ${digit} → ${chip(digit, radix)}</li>`);
     formula = `<span>↑</span><span>${notation}<sub>${radix}</sub></span>`;
   }
   const summary = `<div class="formula">${formula}</div>`;
@@ -103,7 +104,7 @@ function render() {
   const sign = negative ? "−" : "";
   const notation = sign + ordered.map(row => symbol(row.digit)).join("");
   byId("tiles").classList.toggle("compact", notation.length > 8);
-  byId("tiles").innerHTML = sign + ordered.map(row => chip(row.digit, "tile")).join("");
+  byId("tiles").innerHTML = sign + ordered.map(row => chip(row.digit, radix, "tile")).join("");
   byId("equation").innerHTML = `${number}<sub>10</sub> = ${notation}<sub>${radix}</sub>`;
   renderAlphabet(radix);
   renderSteps(number, radix, rows, ordered, notation);
